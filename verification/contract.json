@@ -2,7 +2,7 @@
   "scope": "语言敏感字符串排序比较器（UCA 简化权重），支持大小写不敏感主级别排序与严格次级别决胜。",
   "domain": "词对、大小写敏感标志共 32 组排序比较验证。",
   "mutant": [
-    "    let ca = if case_insensitive { core::to_lower(a[i]) } else { a[i] };",
+    "    let ca = if case_insensitive { locale_collate_core::to_lower(a[i]) } else { a[i] };",
     "    let ca = a[i];"
   ]
 }

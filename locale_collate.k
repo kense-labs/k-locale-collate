@@ -1,7 +1,7 @@
 namespace locale_collate;
 
 import std;
-import .internal.core;
+import .internal.locale_collate_core;
 
 struct CollateResult {
     ok:  bool = false,
@@ -23,8 +23,8 @@ fn compare_words(a: const u8[:], b: const u8[:], strength: i64) -> CollateResult
     let case_insensitive = strength == 1;
     let n = if a.len < b.len { a.len } else { b.len };
     for i in 0..n {
-        let ca = if case_insensitive { core::to_lower(a[i]) } else { a[i] };
-        let cb = if case_insensitive { core::to_lower(b[i]) } else { b[i] };
+        let ca = if case_insensitive { locale_collate_core::to_lower(a[i]) } else { a[i] };
+        let cb = if case_insensitive { locale_collate_core::to_lower(b[i]) } else { b[i] };
         if ca < cb { return CollateResult { ok: true, rc: 0, ord: -1 }; }
         if ca > cb { return CollateResult { ok: true, rc: 0, ord: 1 }; }
     }
