@@ -1,6 +1,6 @@
 # k-locale-collate
 
-K1307 · 语言排序 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1307 · 语言排序 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 语言敏感字符串排序比较器（UCA 简化权重），支持大小写不敏感主级别排序与严格次级别决胜。
 
@@ -11,7 +11,7 @@ K1307 · 语言排序 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import locale_collate;`：
 
 ```sh
-k add kense-labs/k-locale-collate --version "^0.1.0"
+k add kense-labs/k-locale-collate --version "^0.1.1"
 k lock
 k audit
 ```
