@@ -9,14 +9,14 @@ struct CollateResult {
     ord: i64  = 0,
 }
 
-fn collate_diagnostic(rc: i64) -> const u8[:] {
+inline fn collate_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_collation_strength"; }
     return "unknown_error";
 }
 
 // ord: -1 (a < b), 0 (a == b), 1 (a > b)
-fn compare_words(a: const u8[:], b: const u8[:], strength: i64) -> CollateResult {
+inline fn compare_words(a: const u8[:], b: const u8[:], strength: i64) -> CollateResult {
     if strength < 1 || strength > 2 {
         return CollateResult { ok: false, rc: 1, .. };
     }
